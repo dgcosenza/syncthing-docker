@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/syncthing-docker?logo=github)](https://github.com/dgcosenza/syncthing-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/syncthing?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/syncthing)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/syncthing/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/syncthing)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/syncthing-docker/pkgs/container/syncthing)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/syncthing-docker/pkgs/container/syncthing)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/syncthing-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MPL--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/syncthing/syncthing/blob/main/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/syncthing-docker?logo=github)](https://github.com/dgcosenza/syncthing-docker/issues)
@@ -33,6 +33,7 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 
 - **Docker Hub:** [`dgcosenza/syncthing`](https://hub.docker.com/r/dgcosenza/syncthing)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/syncthing`](https://github.com/dgcosenza/syncthing-docker/pkgs/container/syncthing) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/syncthing`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/syncthing-docker`](https://github.com/dgcosenza/syncthing-docker)
 - **Upstream Application:** [`syncthing/syncthing`](https://github.com/syncthing/syncthing) (`MPL-2.0`)
 
@@ -61,6 +62,7 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/syncthing@sha256:e2a3778dbbc793c154688a58db8bf4868c3157445f97942fcc80fac4b2e15b65` |
 | GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:e2a3778dbbc793c154688a58db8bf4868c3157445f97942fcc80fac4b2e15b65` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:e2a3778dbbc793c154688a58db8bf4868c3157445f97942fcc80fac4b2e15b65` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 
