@@ -33,7 +33,7 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 
 - **Docker Hub:** [`dgcosenza/syncthing`](https://hub.docker.com/r/dgcosenza/syncthing)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/syncthing`](https://github.com/dgcosenza/syncthing-docker/pkgs/container/syncthing) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/syncthing`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/syncthing`](https://gitlab.com/dgcosenza/containers/container_registry/13089928) (identical signed digest)
 - **Source Repository:** [`dgcosenza/syncthing-docker`](https://github.com/dgcosenza/syncthing-docker)
 - **Upstream Application:** [`syncthing/syncthing`](https://github.com/syncthing/syncthing) (`MPL-2.0`)
 
@@ -45,7 +45,7 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 
 - **Drop-in replacement for `linuxserver/syncthing`:** Preserves `/config` (`cert.pem`, `key.pem`, `config.xml`, `index-v2/`), `PUID`/`PGID`, `UMASK`/`UMASK_SET`, `STGUIADDRESS=0.0.0.0:8384`, ports `8384`/`22000`/`21027`, and `/rest/noauth/health` — without s6-overlay overhead, using `tini` and `setpriv --no-new-privs`.
 - **Rootless & read-only rootfs ready:** Verified natively on both architectures in both drop-in `PUID`/`PGID` mode and strict rootless mode (`--user 1000:1000 --read-only --cap-drop ALL --security-opt no-new-privileges:true`).
-- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, dual-registry publishing, and signed GitHub Releases.
+- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
 ---
 
@@ -73,7 +73,7 @@ Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`,
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/syncthing`) and **GHCR** (`ghcr.io/dgcosenza/syncthing`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/syncthing-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/syncthing`), **GHCR** (`ghcr.io/dgcosenza/syncthing`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/syncthing`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/syncthing-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -88,6 +88,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/syn
 image: dgcosenza/syncthing:2.1.7@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/syncthing:2.1.7@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/syncthing:2.1.7@sha256:<digest>
 ```
 
 ---
@@ -182,7 +184,7 @@ Probes `/rest/noauth/health` directly and fails closed when Syncthing stops.
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -197,6 +199,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/syncthing-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/syncthing:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/syncthing-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/syncthing:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -262,7 +270,7 @@ docker buildx build \
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; resolves the latest `syncthing/syncthing` release via authenticated GitHub API plus latest Go `trixie` and `debian:trixie-slim` digests; diffs against `versions.json` and emits `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Refreshes `golang.org/x/{net,crypto,sys}`, compiles Syncthing (`-no-upgrade`, `CGO_ENABLED=0`) natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule and full Debian 13 `apt-get upgrade`.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/syncthing-docker/blob/main/tests/smoke.sh) natively on both architectures (drop-in `PUID`/`PGID` + strict `--user 1000:1000 --read-only --cap-drop ALL`), enforces the strict **Dive** efficiency gate (`>= 95%`, `<= 5%` wasted), generates **Syft** SPDX + CycloneDX SBOMs, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (SBOM scan).
-4. **Dual-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/syncthing`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/syncthing`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release**.
+4. **Multi-registry publish & signing:** Assembles the multi-arch OCI index on **GHCR** (`ghcr.io/dgcosenza/syncthing`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/syncthing`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/syncthing`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; keyless-signs digests and attaches SPDX/CycloneDX SBOM attestations via **Cosign** OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release**.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`), then syncs the Docker Hub overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and closes it automatically on the next green run.
 
