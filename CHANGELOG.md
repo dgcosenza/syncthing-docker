@@ -6,6 +6,20 @@ All notable changes to this image are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and image tags track
 the upstream `syncthing/syncthing` release version.
 
+## [2.2.0] - 2026-12-08
+
+### Automated Daily Build
+- Verified components: Syncthing `v2.2.0`, Go toolchain `1.26.11`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - v2.2.0 contains a fix for a security issue. In earlier versions of
+  - Syncthing a trusted peer device could craft requests to receive block data
+  - recently sent to a different peer and folder, thereby bypassing folder
+  - separation.
+  - This release is also available as:
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (13 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [2.1.7] - 2026-12-07
 
 ### Automated Daily Build

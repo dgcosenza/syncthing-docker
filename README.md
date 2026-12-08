@@ -54,17 +54,24 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Syncthing | `v2.1.7` |
-| Go toolchain | `1.27.4` |
+| Syncthing | `v2.2.0` |
+| Go toolchain | `1.26.11` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 52.8 MB, arm64: 52.1 MB` |
-| Last verified build (UTC) | `2026-12-07` |
-| Published multi-arch digest | `dgcosenza/syncthing@sha256:550674ae22b6b269827172d15d15064cbea1c00bf31b82c8ecd2db5910ee0b23` |
-| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:550674ae22b6b269827172d15d15064cbea1c00bf31b82c8ecd2db5910ee0b23` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:550674ae22b6b269827172d15d15064cbea1c00bf31b82c8ecd2db5910ee0b23` |
+| Compressed size (per arch) | `amd64: 53.2 MB, arm64: 52.4 MB` |
+| Last verified build (UTC) | `2026-12-08` |
+| Published multi-arch digest | `dgcosenza/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
+| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
+
+**Recent upstream changes:**
+- v2.2.0 contains a fix for a security issue. In earlier versions of
+- Syncthing a trusted peer device could craft requests to receive block data
+- recently sent to a different peer and folder, thereby bypassing folder
+- separation.
+- This release is also available as:
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-12064`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409` (+3 more in CI artifacts).
 <!-- versions:end -->
