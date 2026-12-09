@@ -55,23 +55,16 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 | Component | Resolved Version |
 | --- | --- |
 | Syncthing | `v2.2.0` |
-| Go toolchain | `1.26.11` |
+| Go toolchain | `1.27.5` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 53.2 MB, arm64: 52.4 MB` |
-| Last verified build (UTC) | `2026-12-08` |
-| Published multi-arch digest | `dgcosenza/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
-| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:0cc86a93d3fb6181a7b9bfb37fcc5673d6aeca06cb19b4b122767f0d843aa48b` |
+| Last verified build (UTC) | `2026-12-09` |
+| Published multi-arch digest | `dgcosenza/syncthing@sha256:164a938f75f4eb283ee9c69956ce0b446903ceb912845c9209aa8c2faacb9565` |
+| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:164a938f75f4eb283ee9c69956ce0b446903ceb912845c9209aa8c2faacb9565` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:164a938f75f4eb283ee9c69956ce0b446903ceb912845c9209aa8c2faacb9565` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
-
-**Recent upstream changes:**
-- v2.2.0 contains a fix for a security issue. In earlier versions of
-- Syncthing a trusted peer device could craft requests to receive block data
-- recently sent to a different peer and folder, thereby bypassing folder
-- separation.
-- This release is also available as:
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-12064`, `CVE-2026-16742`, `CVE-2026-54369`, `CVE-2026-76642`, `CVE-2026-78408`, `CVE-2026-78409` (+3 more in CI artifacts).
 <!-- versions:end -->
