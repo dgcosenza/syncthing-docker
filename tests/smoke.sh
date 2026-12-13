@@ -61,7 +61,7 @@ docker exec "$NAME" sh -c '
 
 health="$(curl -fsS --max-time 10 "http://127.0.0.1:${GUI_PORT}/rest/noauth/health")"
 echo "health: ${health}"
-printf '%s' "$health" | grep -q '"OK"'
+grep -q '"OK"' <<< "$health"
 docker exec "$NAME" test -f /config/config.xml
 docker exec "$NAME" test -f /config/cert.pem
 docker exec "$NAME" test -f /config/key.pem
@@ -88,7 +88,7 @@ for _ in $(seq 1 60); do
 done
 test "$(docker inspect -f '{{.State.Health.Status}}' "$NAME_RO")" = "healthy"
 test "$(docker exec "$NAME_RO" id -u)" = "1000"
-curl -fsS --max-time 10 "http://127.0.0.1:${GUI_PORT_RO}/rest/noauth/health" | grep -q '"OK"'
+curl -fsS --max-time 10 "http://127.0.0.1:${GUI_PORT_RO}/rest/noauth/health" | grep '"OK"' >/dev/null
 docker exec "$NAME_RO" /usr/local/bin/syncthing --version
 
 echo "== 3. Negative test: healthcheck fails when syncthing stops"
