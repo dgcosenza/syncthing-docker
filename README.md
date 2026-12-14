@@ -59,10 +59,10 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 53.2 MB, arm64: 52.4 MB` |
-| Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/syncthing@sha256:07fda517d694b55460279099f46df8b119c890caa7ab3709cd60be5c9972160d` |
-| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:07fda517d694b55460279099f46df8b119c890caa7ab3709cd60be5c9972160d` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:07fda517d694b55460279099f46df8b119c890caa7ab3709cd60be5c9972160d` |
+| Last verified build (UTC) | `2026-12-14` |
+| Published multi-arch digest | `dgcosenza/syncthing@sha256:bdd91a0a7c47f9d2a23487eef8f82759ed8fe8908cde15e5ac9f00537b172d7c` |
+| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:bdd91a0a7c47f9d2a23487eef8f82759ed8fe8908cde15e5ac9f00537b172d7c` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:bdd91a0a7c47f9d2a23487eef8f82759ed8fe8908cde15e5ac9f00537b172d7c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 
