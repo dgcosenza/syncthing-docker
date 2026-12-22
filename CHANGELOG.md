@@ -12,9 +12,8 @@ the upstream `syncthing/syncthing` release version.
 - Verified components: Syncthing `v2.2.0`, Go toolchain `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
-- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (18 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/syncthing@sha256:8ac3f8a9067918247cade81e3863e63d6243e2e41cf73c065615e9c1b63ddab2` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (20 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/syncthing@sha256:82a64a7bb6655c1940e2ef1e0057ad41b5f7631c25113edb7e9113371411c4a5` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ## [2.2.0] - 2026-12-21
 
 ### Automated Daily Build
