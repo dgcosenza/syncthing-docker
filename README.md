@@ -61,14 +61,14 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 53.2 MB, arm64: 52.4 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/syncthing@sha256:d5c133175859c057860cf5f723b8fc575e8a0933353102b51e2c2cb12b37f61b` |
-| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:d5c133175859c057860cf5f723b8fc575e8a0933353102b51e2c2cb12b37f61b` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:d5c133175859c057860cf5f723b8fc575e8a0933353102b51e2c2cb12b37f61b` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/syncthing@sha256:351d4f3d3329897e3217f4a9f7934be1b549d8b73ffdf1ad2bc0cc8fb3a7b702` |
+| GHCR mirror | `ghcr.io/dgcosenza/syncthing@sha256:351d4f3d3329897e3217f4a9f7934be1b549d8b73ffdf1ad2bc0cc8fb3a7b702` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/syncthing@sha256:351d4f3d3329897e3217f4a9f7934be1b549d8b73ffdf1ad2bc0cc8fb3a7b702` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (21 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-12064`, `CVE-2026-137717`, `CVE-2026-144713`, `CVE-2026-144715`, `CVE-2026-146838` (+11 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-12064`, `CVE-2026-137717`, `CVE-2026-144713`, `CVE-2026-144715`, `CVE-2026-146838` (+12 more in CI artifacts).
 <!-- versions:end -->
 
 ---
