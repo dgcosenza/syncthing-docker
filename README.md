@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Cloud, Docs & Files):** Continuous, decentralized peer-to-peer file synchronization daemon that keeps folders encrypted and in sync across computers, NAS boxes, and phones without a central cloud.
+
 A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** container image of [Syncthing](https://syncthing.net/), compiled with `-no-upgrade`, `CGO_ENABLED=0`, the latest Go toolchain, and patched Go security dependencies, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/syncthing`](https://hub.docker.com/r/dgcosenza/syncthing)
@@ -45,7 +47,7 @@ A source-built, multi-arch, continuously rebuilt **Debian 13 (`trixie-slim`)** c
 
 `dgcosenza/syncthing` compiles official Syncthing Go source tags with refreshed security-sensitive Go modules (`golang.org/x/{net,crypto,sys}`) on **Debian 13 (`trixie-slim`)** for both `linux/amd64` and `linux/arm64`:
 
-- **Drop-in replacement for `linuxserver/syncthing`:** Preserves `/config` (`cert.pem`, `key.pem`, `config.xml`, `index-v2/`), `PUID`/`PGID`, `UMASK`/`UMASK_SET`, `STGUIADDRESS=0.0.0.0:8384`, ports `8384`/`22000`/`21027`, and `/rest/noauth/health` — without s6-overlay overhead, using `tini` and `setpriv --no-new-privs`.
+- **Drop-in replacement for `linuxserver/syncthing`:** Preserves `/config` (`cert.pem`, `key.pem`, `config.xml`, `index-v2/`), `PUID`/`PGID`, `UMASK`/`UMASK_SET`, `STGUIADDRESS=0.0.0.0:8384`, ports `8384`/`22000`/`21027`, and `/rest/noauth/health` - without s6-overlay overhead, using `tini` and `setpriv --no-new-privs`.
 - **Rootless & read-only rootfs ready:** Verified natively on both architectures in both drop-in `PUID`/`PGID` mode and strict rootless mode (`--user 1000:1000 --read-only --cap-drop ALL --security-opt no-new-privileges:true`).
 - **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, strict Dive efficiency gate (`>= 95%`, `<= 5%` wasted), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
@@ -84,7 +86,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/syn
 | `<version>` (e.g. `2.1.7`) | Moving | Latest verified Debian 13 + patched Go rebuild of that Syncthing release. |
 | `latest` | Moving | Latest verified build tracking the newest official Syncthing release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable digest:
 
@@ -294,8 +296,8 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, entrypoint, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/syncthing-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Syncthing (`upstream: MPL-2.0`):** Copyright The Syncthing Authors — licensed under the [Mozilla Public License 2.0 (`MPL-2.0`)](https://github.com/syncthing/syncthing/blob/main/LICENSE).
+- **Container packaging, entrypoint, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/syncthing-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Syncthing (`upstream: MPL-2.0`):** Copyright The Syncthing Authors - licensed under the [Mozilla Public License 2.0 (`MPL-2.0`)](https://github.com/syncthing/syncthing/blob/main/LICENSE).
 
 Full notices are preserved inside the image (`/usr/share/doc/syncthing-notices/LICENSE`) and in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/syncthing-docker/blob/main/THIRD-PARTY-NOTICES.md).
 
@@ -304,5 +306,5 @@ Full notices are preserved inside the image (`/usr/share/doc/syncthing-notices/L
 ## Credits
 
 - [The Syncthing Project](https://github.com/syncthing/syncthing)
-- [LinuxServer.io](https://github.com/linuxserver/docker-syncthing) — `/config` and `PUID`/`PGID` conventions preserved for drop-in migration
+- [LinuxServer.io](https://github.com/linuxserver/docker-syncthing) - `/config` and `PUID`/`PGID` conventions preserved for drop-in migration
 - Container packaging, CI, and documentation: maintained by **Daniel G. Cosenza from FNX Labs** ([dgcosenza](https://github.com/dgcosenza))
